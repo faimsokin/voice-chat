@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FUNPAY Гайд: Как изменить голос на ПК</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(145deg, #0b0e16, #1b1f2e);
+            color: #e4eaf5;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 24px;
+            position: relative;
+        }
+
+        /* ВОДЯНОЙ ЗНАК */
+        .watermark {
+            position: fixed;
+            bottom: 18px;
+            right: 18px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.1);
+            letter-spacing: 2px;
+            font-weight: 300;
+            pointer-events: none;
+            z-index: 999;
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 5px 16px;
+            border-radius: 30px;
+            backdrop-filter: blur(3px);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+
+        .guide-card {
+            max-width: 1000px;
+            width: 100%;
+            background: rgba(22, 26, 40, 0.88);
+            backdrop-filter: blur(14px);
+            border-radius: 48px;
+            padding: 42px 48px;
+            box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.9), inset 0 1px 1px rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.03);
+            transition: 0.3s;
+        }
+
+        .funpay-brand {
+            font-size: 30px;
+            font-weight: 700;
+            letter-spacing: 2px;
+            background: linear-gradient(135deg, #f7b731, #f09b22);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            display: inline-block;
+            border-bottom: 2px solid rgba(247, 183, 49, 0.25);
+            padding-bottom: 6px;
+            margin-bottom: 6px;
+            text-shadow: 0 0 30px rgba(247, 183, 49, 0.1);
+        }
+
+        .funpay-brand small {
+            font-size: 18px;
+            font-weight: 300;
+            -webkit-text-fill-color: #b4c0da;
+            background: none;
+            color: #b4c0da;
+            letter-spacing: 1px;
+        }
+
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 14px;
+            margin-top: -46px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .lang-btn {
+            background: transparent;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #aab3cc;
+            padding: 8px 24px;
+            border-radius: 40px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.25s;
+            background: rgba(0, 0, 0, 0.2);
+            backdrop-filter: blur(4px);
+        }
+
+        .lang-btn:hover {
+            background: rgba(247, 183, 49, 0.12);
+            border-color: #f7b731;
+            color: #fff;
+            transform: scale(1.02);
+        }
+
+        .lang-btn.active {
+            background: #f7b731;
+            border-color: #f7b731;
+            color: #0b0e16;
+            box-shadow: 0 0 24px rgba(247, 183, 49, 0.25);
+        }
+
+        .guide-content {
+            margin-top: 12px;
+        }
+
+        .guide-content h1 {
+            font-size: 34px;
+            font-weight: 600;
+            margin-bottom: 12px;
+            letter-spacing: -0.3px;
+            background: linear-gradient(to right, #f0f5ff, #c6d0e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .guide-content h2 {
+            font-size: 23px;
+            font-weight: 500;
+            margin: 32px 0 14px 0;
+            color: #d4def5;
+            border-left: 5px solid #f7b731;
+            padding-left: 18px;
+        }
+
+        .guide-content p {
+            line-height: 1.8;
+            font-size: 17px;
+            color: #ccd4ec;
+            margin-bottom: 18px;
+        }
+
+        .guide-content ul,
+        .guide-content ol {
+            padding-left: 28px;
+            margin-bottom: 24px;
+            color: #cdd6ee;
+        }
+
+        .guide-content li {
+            margin-bottom: 12px;
+            font-size: 16.5px;
+            line-height: 1.6;
+        }
+
+        .guide-content a {
+            color: #f7c35c;
+            text-decoration: none;
+            font-weight: 500;
+            border-bottom: 1px dashed rgba(247, 183, 49, 0.3);
+            transition: 0.2s;
+        }
+
+        .guide-content a:hover {
+            color: #ffd97a;
+            border-bottom-color: #f7b731;
+        }
+
+        .guide-content .highlight-box {
+            background: rgba(247, 183, 49, 0.07);
+            border-left: 4px solid #f7b731;
+            padding: 18px 24px;
+            border-radius: 16px;
+            margin: 26px 0;
+            backdrop-filter: blur(4px);
+        }
+
+        .guide-content .highlight-box strong {
+            color: #f7b731;
+        }
+
+        .guide-content .badge {
+            display: inline-block;
+            background: rgba(247, 183, 49, 0.15);
+            color: #f7b731;
+            font-size: 13px;
+            padding: 2px 14px;
+            border-radius: 30px;
+            font-weight: 600;
+            margin-right: 8px;
+        }
+
+        hr {
+            border: 0;
+            height: 1px;
+            background: linear-gradient(to right, rgba(247, 183, 49, 0.15), transparent);
+            margin: 32px 0;
+        }
+
+        .link-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px 20px;
+            margin: 10px 0 16px 0;
+        }
+
+        .link-list a {
+            background: rgba(255, 255, 255, 0.04);
+            padding: 6px 18px;
+            border-radius: 40px;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+            font-size: 15px;
+        }
+
+        .link-list a:hover {
+            background: rgba(247, 183, 49, 0.08);
+            border-color: #f7b731;
+        }
+
+        @media (max-width: 750px) {
+            .guide-card {
+                padding: 28px 22px;
+            }
+            .lang-switch {
+                margin-top: 10px;
+                justify-content: flex-start;
+            }
+            .funpay-brand {
+                font-size: 24px;
+            }
+            .guide-content h1 {
+                font-size: 27px;
+            }
+            .watermark {
+                font-size: 11px;
+                padding: 4px 12px;
+                bottom: 12px;
+                right: 12px;
+            }
+        }
+
+        @media (max-width: 460px) {
+            .guide-card {
+                padding: 20px 14px;
+            }
+            .lang-btn {
+                padding: 6px 16px;
+                font-size: 13px;
+            }
+            .guide-content h1 {
+                font-size: 22px;
+            }
+            .guide-content h2 {
+                font-size: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ВОДЯНОЙ ЗНАК -->
+    <div class="watermark">✦ funpay guide / voice changer ✦</div>
+
+    <div class="guide-card">
+
+        <!-- FUNPAY Katyaaaaaaaaaaaaaaaa -->
+        <div class="funpay-brand">
+            FUNPAY <small>Katyaaaaaaaaaaaaaaaa</small>
+        </div>
+
+        <!-- Переключатель -->
+        <div class="lang-switch">
+            <button class="lang-btn active" id="langRu" data-lang="ru">🇷🇺 Русский</button>
+            <button class="lang-btn" id="langEn" data-lang="en">🇬🇧 English</button>
+        </div>
+
+        <!-- КОНТЕНТ -->
+        <div class="guide-content" id="guideContent">
+
+            <!-- RUSSIAN -->
+            <div id="contentRu">
+                <h1>🎤 Как изменить голос в интернете на ПК</h1>
+                <p><strong>Полный гайд с прямыми ссылками</strong> — программы, онлайн-сервисы, AI-инструменты и системные настройки.</p>
+
+                <h2>📥 Программы для ПК (скачать)</h2>
+                <ul>
+                    <li><strong>Voicemod</strong> — <a href="https://www.voicemod.net/" target="_blank">voicemod.net</a> — бесплатная версия, работает с играми и Discord.</li>
+                    <li><strong>Clownfish Voice Changer</strong> — <a href="https://clownfish-translator.com/voicechanger/" target="_blank">clownfish-translator.com/voicechanger</a> — лёгкая утилита для Skype, TeamSpeak.</li>
+                    <li><strong>MorphVOX</strong> — <a href="https://screamingbee.com/morphvox-voice-changer" target="_blank">screamingbee.com/morphvox</a> — профессиональный софт с эффектами.</li>
+                    <li><strong>Equalizer APO</strong> — <a href="https://sourceforge.net/projects/equalizerapo/" target="_blank">sourceforge.net/projects/equalizerapo</a> — системный эквалайзер для тонкой настройки.</li>
+                </ul>
+
+                <h2>🌐 Онлайн-сервисы (без установки)</h2>
+                <ul>
+                    <li><strong>Vocalremover (voice changer)</strong> — <a href="https://vocalremover.org/voice-changer" target="_blank">vocalremover.org/voice-changer</a> — загрузи аудио или используй микрофон.</li>
+                    <li><strong>MyEdit (CyberLink)</strong> — <a href="https://myedit.online/" target="_blank">myedit.online</a> — AI-обработка голоса, изменение тембра.</li>
+                    <li><strong>Lalals</strong> — <a href="https://www.lalals.com/" target="_blank">lalals.com</a> — преобразование в голоса звёзд (платно).</li>
+                </ul>
+
+                <h2>🧠 Нейросети и AI (продвинутый уровень)</h2>
+                <ul>
+                    <li><strong>ElevenLabs</strong> — <a href="https://elevenlabs.io/" target="_blank">elevenlabs.io</a> — синтез речи, изменение возраста, пола, акцента.</li>
+                    <li><strong>RVC (Retrieval-based Voice Conversion)</strong> — <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI" target="_blank">GitHub RVC</a> — бесплатный конвертер в реальном времени (требует NVIDIA GPU).</li>
+                    <li><strong>Murf.ai</strong> — <a href="https://murf.ai/" target="_blank">murf.ai</a> — для озвучки видео и подкастов.</li>
+                </ul>
+
+                <h2>⚙️ Системные настройки (Windows)</h2>
+                <ol>
+                    <li>Открой <strong>«Панель управления → Звук → Запись»</strong>.</li>
+                    <li>Выбери микрофон → <strong>«Свойства → Дополнительно»</strong>.</li>
+                    <li>Измени частоту дискретизации (например, 44100 Гц) и включи <strong>«Эксклюзивный режим»</strong>.</li>
+                    <li>Для сдвига тона используй <strong>Equalizer APO</strong> (ссылка выше).</li>
+                </ol>
+
+                <div class="highlight-box">
+                    <strong>🚀 Совет:</strong> Для игр и стримов лучше всего подходит <strong>Voicemod</strong> — простой и надёжный. Для творчества попробуй <strong>ElevenLabs</strong> или <strong>RVC</strong>.
+                </div>
+
+                <hr>
+                <p style="color: #8892b0; font-size: 15px;">🔗 Все ссылки активны и ведут на официальные сайты. Экспериментируй и находи свой уникальный голос!</p>
+            </div>
+
+            <!-- ENGLISH -->
+            <div id="contentEn" style="display: none;">
+                <h1>🎤 How to Change Your Voice Online on PC</h1>
+                <p><strong>Full guide with direct links</strong> — software, online tools, AI services, and system tweaks.</p>
+
+                <h2>📥 PC Software (download)</h2>
+                <ul>
+                    <li><strong>Voicemod</strong> — <a href="https://www.voicemod.net/" target="_blank">voicemod.net</a> — free version, works with games and Discord.</li>
+                    <li><strong>Clownfish Voice Changer</strong> — <a href="https://clownfish-translator.com/voicechanger/" target="_blank">clownfish-translator.com/voicechanger</a> — lightweight for Skype, TeamSpeak.</li>
+                    <li><strong>MorphVOX</strong> — <a href="https://screamingbee.com/morphvox-voice-changer" target="_blank">screamingbee.com/morphvox</a> — pro software with environmental effects.</li>
+                    <li><strong>Equalizer APO</strong> — <a href="https://sourceforge.net/projects/equalizerapo/" target="_blank">sourceforge.net/projects/equalizerapo</a> — system equalizer for fine-tuning.</li>
+                </ul>
+
+                <h2>🌐 Online services (no install)</h2>
+                <ul>
+                    <li><strong>Vocalremover (voice changer)</strong> — <a href="https://vocalremover.org/voice-changer" target="_blank">vocalremover.org/voice-changer</a> — upload audio or use mic in browser.</li>
+                    <li><strong>MyEdit (CyberLink)</strong> — <a href="https://myedit.online/" target="_blank">myedit.online</a> — AI voice processing, timbre shift.</li>
+                    <li><strong>Lalals</strong> — <a href="https://www.lalals.com/" target="_blank">lalals.com</a> — transform into celebrity voices (paid).</li>
+                </ul>
+
+                <h2>🧠 Neural networks & AI (advanced)</h2>
+                <ul>
+                    <li><strong>ElevenLabs</strong> — <a href="https://elevenlabs.io/" target="_blank">elevenlabs.io</a> — voice synthesis, age/gender/accent changes.</li>
+                    <li><strong>RVC (Retrieval-based Voice Conversion)</strong> — <a href="https://github.com/RVC-Project/Retrieval-based-Voice-Conversion-WebUI" target="_blank">GitHub RVC</a> — free real-time converter (requires NVIDIA GPU).</li>
+                    <li><strong>Murf.ai</strong> — <a href="https://murf.ai/" target="_blank">murf.ai</a> — for video voiceovers and podcasts.</li>
+                </ul>
+
+                <h2>⚙️ System settings (Windows)</h2>
+                <ol>
+                    <li>Open <strong>Control Panel → Sound → Recording</strong>.</li>
+                    <li>Select mic → <strong>Properties → Advanced</strong>.</li>
+                    <li>Change sample rate (e.g., 44100 Hz) and enable <strong>Exclusive mode</strong>.</li>
+                    <li>For pitch shift use <strong>Equalizer APO</strong> (link above).</li>
+                </ol>
+
+                <div class="highlight-box">
+                    <strong>🚀 Tip:</strong> For gaming and streaming, <strong>Voicemod</strong> is the best — simple and reliable. For creative work, try <strong>ElevenLabs</strong> or <strong>RVC</strong>.
+                </div>
+
+                <hr>
+                <p style="color: #8892b0; font-size: 15px;">🔗 All links are active and lead to official websites. Experiment and find your unique voice!</p>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        (function() {
+            const ruBtn = document.getElementById('langRu');
+            const enBtn = document.getElementById('langEn');
+            const contentRu = document.getElementById('contentRu');
+            const contentEn = document.getElementById('contentEn');
+
+            function setLanguage(lang) {
+                if (lang === 'en') {
+                    contentRu.style.display = 'none';
+                    contentEn.style.display = 'block';
+                    ruBtn.classList.remove('active');
+                    enBtn.classList.add('active');
+                } else {
+                    contentRu.style.display = 'block';
+                    contentEn.style.display = 'none';
+                    ruBtn.classList.add('active');
+                    enBtn.classList.remove('active');
+                }
+            }
+
+            ruBtn.addEventListener('click', (e) => { e.preventDefault();
+                setLanguage('ru'); });
+            enBtn.addEventListener('click', (e) => { e.preventDefault();
+                setLanguage('en'); });
+
+            // По умолчанию русский
+            if (!ruBtn.classList.contains('active') && !enBtn.classList.contains('active')) {
+                ruBtn.classList.add('active');
+            }
+            if (enBtn.classList.contains('active') && contentRu.style.display !== 'none') {
+                setLanguage('ru');
+            }
+        })();
+    </script>
+
+</body>
+</html>
